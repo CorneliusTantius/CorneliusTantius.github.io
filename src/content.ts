@@ -51,17 +51,29 @@ export const workExperience = [
 ]
 
 export const projects = [
-  { name: 'Volundr', featured: true, url: 'https://github.com/CorneliusTantius/volundr', summary: 'Personal AI coding agent stack focused on extensible tools, local-first workflows, and terminal-native developer experience.', highlights: [
+  { name: 'mip', kind: 'Personal AI OS', glyph: 'M', featured: true, url: 'https://github.com/CorneliusTantius/mip', summary: 'A personal AI OS that runs chats through model providers, the Claude CLI and Pi, behind one interface. Each chat gets its own workspace, the same tools, and shared memory.', highlights: [
+    'Runs chats through the Claude CLI and Pi providers, with per-chat model and thinking controls.',
+    'Shares linked memory notes across chats, with a graph view, skills, and personas.',
+    'Bots that share a room and answer @mentions, plus background runs that keep going after the browser closes.',
+    'Syncs chats, notes, personas, and bots to a private GitHub repo through the gh CLI.',
+  ], tags: ['AI Agents', 'TypeScript', 'SQLite', 'Claude CLI', 'Local-first'] },
+  { name: 'sunday', kind: 'Local AI chat app', glyph: 'S', featured: true, url: 'https://github.com/CorneliusTantius/sunday', summary: 'A local AI chat app built with Node.js, Preact, and Vite. Chat with agents, manage repositories, and explore design previews for future features.', highlights: [
+    'Streaming chat with reusable agents, personas, and optional repository tools.',
+    'Child agents with separate histories and isolated repository workspaces.',
+    'Repository browsing, Git status, and pull from the UI.',
+    'Local by design: settings and credentials stay in your home folder, and the server listens only on loopback.',
+  ], tags: ['AI Agents', 'Node.js', 'Preact', 'Vite', 'Git'] },
+  { name: 'Volundr', kind: 'Developer tool', glyph: 'V', url: 'https://github.com/CorneliusTantius/volundr', summary: 'Personal AI coding agent stack focused on extensible tools, local-first workflows, and terminal-native developer experience.', highlights: [
     'Built custom agent/runtime workflows for practical coding automation.',
     'Designed extensible tool and provider integration patterns.',
     'Optimized for fast iteration, local control, and low-friction developer UX.',
   ], tags: ['AI Agents', 'CLI', 'TypeScript', 'Developer Tools'] },
-  { name: 'pi-tincan', url: 'https://github.com/CorneliusTantius/pi-tincan', summary: 'Companion package extending pi with structured clarification, delegation, and squad-style agent workflows.', highlights: [
+  { name: 'pi-tincan', kind: 'Agent extension', glyph: 'π', url: 'https://github.com/CorneliusTantius/pi-tincan', summary: 'Companion package extending pi with structured clarification, delegation, and squad-style agent workflows.', highlights: [
     'Added structured decision UX through ask_user_question flows.',
     'Built tincan_squad delegation for multi-agent task execution.',
     'Improved agent communication contracts and orchestration behavior.',
   ], tags: ['Agent Orchestration', 'TypeScript', 'UX', 'Automation'] },
-  { name: 'dotfiles', url: 'https://github.com/CorneliusTantius/dotfiles', summary: 'Personal Linux and development environment configuration for repeatable, keyboard-first engineering.', highlights: [
+  { name: 'dotfiles', kind: 'Environment setup', glyph: '{ }', url: 'https://github.com/CorneliusTantius/dotfiles', summary: 'Personal Linux and development environment configuration for repeatable, keyboard-first engineering.', highlights: [
     'Maintains shell, editor, terminal, and workflow configuration.',
     'Optimized for speed, portability, and everyday engineering ergonomics.',
   ], tags: ['Linux', 'Shell', 'Neovim', 'Productivity'] },

@@ -19,7 +19,20 @@ function SocialIcon({ name }: { name: 'email' | 'linkedin' | 'github' }) {
 }
 
 function SectionHeading({ children }: { children: string }) {
-  return <div className="section-heading"><h2>{children}</h2><span className="heading-rule" aria-hidden="true" /></div>
+  return <div className="section-heading" data-reveal><h2>{children}</h2><span className="heading-rule" aria-hidden="true" /></div>
+}
+
+function ProjectCard({ project, position }: { project: (typeof projects)[number]; position: number }) {
+  return <article className={`project-card${project.featured ? ' featured' : ''}`} data-reveal>
+    <div className={`project-art project-art-${(position % 3) + 1}`} aria-hidden="true"><span className="project-art-orbit" /><span className="project-art-core" /><span className="project-art-glyph">{project.glyph}</span><span className="project-art-coordinate">0{position + 1}</span></div>
+    <div className="project-content">
+      <p className="project-kind">{project.kind}</p>
+      <div className="project-heading"><a href={project.url} target="_blank" rel="noopener noreferrer" className="project-link">{project.name}<span className="project-arrow"><ArrowIcon /></span></a>{project.featured && <span className="project-badge">FEATURED</span>}</div>
+      <p className="project-summary">{project.summary}</p>
+      <ul className="description-list">{project.highlights.map((item) => <li key={item}>{item}</li>)}</ul>
+      <div className="project-tags">{project.tags.map((tag) => <span key={tag} className="project-tag">{tag}</span>)}</div>
+    </div>
+  </article>
 }
 
 type Theme = 'light' | 'dark'
@@ -54,19 +67,56 @@ function App() {
   }, [theme])
 
   useEffect(() => {
-    const revealItems = document.querySelectorAll<HTMLElement>('[data-reveal]')
-    const revealObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible')
-          observer.unobserve(entry.target)
-        }
+    const revealItems = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'))
+    let frame = 0
+    const updateReveal = () => {
+      frame = 0
+      const viewportHeight = window.innerHeight
+      const fadeZone = viewportHeight * 0.3
+      revealItems.forEach((item) => {
+        const { top, bottom } = item.getBoundingClientRect()
+        // Items fade in as they rise into the screen and fade out as they leave through the top.
+        const enter = Math.min(Math.max((viewportHeight - top) / fadeZone, 0), 1)
+        const exit = Math.min(Math.max(bottom / fadeZone, 0), 1)
+        item.style.setProperty('--reveal-opacity', String(Math.min(enter, exit)))
+        item.style.setProperty('--reveal-offset', `${(1 - enter) * 36 - (1 - exit) * 36}px`)
       })
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' })
-    revealItems.forEach((item) => revealObserver.observe(item))
+    }
+    const requestReveal = () => {
+      if (!frame) frame = requestAnimationFrame(updateReveal)
+    }
+    updateReveal()
+    window.addEventListener('scroll', requestReveal, { passive: true })
+    window.addEventListener('resize', requestReveal)
 
-    return () => revealObserver.disconnect()
+    return () => {
+      window.removeEventListener('scroll', requestReveal)
+      window.removeEventListener('resize', requestReveal)
+      cancelAnimationFrame(frame)
+    }
   }, [])
+
+  const toggleTheme = () => {
+    const nextTheme: Theme = theme === 'light' ? 'dark' : 'light'
+    const root = document.documentElement
+    const commit = () => {
+      root.dataset.theme = nextTheme
+      setTheme(nextTheme)
+    }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      commit()
+      return
+    }
+    const doc = document as Document & { startViewTransition?: (update: () => void) => unknown }
+    if (doc.startViewTransition) {
+      doc.startViewTransition(commit)
+      return
+    }
+    // Without View Transitions, animate the colors of every element for a moment.
+    root.classList.add('theme-transition')
+    commit()
+    window.setTimeout(() => root.classList.remove('theme-transition'), 600)
+  }
 
   return (
     <div className="portfolio-shell">
@@ -74,7 +124,7 @@ function App() {
       <div className="background-stars" aria-hidden="true">
         {backgroundStarGlyphs.map((glyph, index) => <span key={index}>{glyph}</span>)}
       </div>
-      <button className="theme-toggle" type="button" onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')} aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`} aria-pressed={theme === 'dark'} title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}>
+      <button className="theme-toggle" type="button" onClick={toggleTheme} aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`} aria-pressed={theme === 'dark'} title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}>
         <ThemeIcon theme={theme} />
       </button>
 
@@ -116,17 +166,13 @@ function App() {
         </section>
 
         <section className="content-section projects-section" id="projects">
-          <SectionHeading>Selected projects</SectionHeading>
+          <SectionHeading>Project highlights</SectionHeading>
           <div className="project-grid">
-            {projects.map((project, index) => <article key={project.name} className={`project-card${project.featured ? ' featured' : ''}`} data-reveal>
-              <div className={`project-art project-art-${index + 1}`} aria-hidden="true"><span className="project-art-orbit" /><span className="project-art-core" /><span className="project-art-glyph">{index === 0 ? 'V' : index === 1 ? 'π' : '{ }'}</span><span className="project-art-coordinate">0{index + 1}</span></div>
-              <div className="project-content">
-                <div className="project-heading"><a href={project.url} target="_blank" rel="noopener noreferrer" className="project-link">{project.name}<span className="project-arrow"><ArrowIcon /></span></a>{project.featured && <span className="project-badge">FEATURED</span>}</div>
-                <p className="project-summary">{project.summary}</p>
-                <ul className="description-list">{project.highlights.map((item) => <li key={item}>{item}</li>)}</ul>
-                <div className="project-tags">{project.tags.map((tag) => <span key={tag} className="project-tag">{tag}</span>)}</div>
-              </div>
-            </article>)}
+            {projects.filter((project) => project.featured).map((project) => <ProjectCard key={project.name} project={project} position={projects.indexOf(project)} />)}
+          </div>
+          <h3 className="projects-group-label" data-reveal>More projects</h3>
+          <div className="project-grid">
+            {projects.filter((project) => !project.featured).map((project) => <ProjectCard key={project.name} project={project} position={projects.indexOf(project)} />)}
           </div>
         </section>
 
@@ -150,7 +196,7 @@ function App() {
         </section>
 
       </main>
-      <footer className="site-footer"><span className="footer-brand">CT<span>.</span></span><span className="footer-name">Tantius Cornelius · Backend &amp; Infrastructure Engineer</span></footer>
+      <footer className="site-footer" data-reveal><span className="footer-brand">CT<span>.</span></span><span className="footer-name">Tantius Cornelius · Backend &amp; Infrastructure Engineer</span></footer>
     </div>
   )
 }
