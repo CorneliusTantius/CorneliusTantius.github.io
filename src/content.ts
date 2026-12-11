@@ -11,6 +11,14 @@ export const heroContent = {
     { name: 'AWS', icon: 'aws' }, { name: 'Azure', icon: 'azure' },
     { name: 'Docker', icon: 'docker' }, { name: 'Git', icon: 'git' },
     { name: 'Linux', icon: 'linux' }, { name: 'Bash', icon: 'bash' },
+    { name: 'Go', icon: 'go' }, { name: 'PHP', icon: 'php' },
+    { name: 'C#', icon: 'cs' }, { name: 'Terraform', icon: 'terraform' },
+    { name: 'Spring', icon: 'spring' }, { name: '.NET', icon: 'dotnet' },
+    { name: 'TensorFlow', icon: 'tensorflow' }, { name: 'Flask', icon: 'flask' },
+    { name: 'Django', icon: 'django' }, { name: 'FastAPI', icon: 'fastapi' },
+    { name: 'React', icon: 'react' }, { name: 'Vue', icon: 'vue' },
+    { name: 'Laravel', icon: 'laravel' }, { name: 'GCP', icon: 'gcp' },
+    { name: 'DynamoDB', icon: 'dynamodb' }, { name: 'Elasticsearch', icon: 'elasticsearch' },
   ],
   social: {
     email: 'corneliustantius.ct@gmail.com',
@@ -29,6 +37,7 @@ export const workExperience = [
     'Implemented major Virtual Account Core generation algorithm enhancement to reduce VA generation process time, latency and database load (2-3 minutes) to less than 1s generation time.',
     'Implemented pending transaction handling to reduce manual operational contact rate up to ~90%.',
     'Created end to end gift checkout web and integrate with payment link gateway.',
+    'Set up branching strategy, repo rules, and CI/CD and release standardization.',
   ] },
   { company: 'Traveloka', role: 'Software Engineer (SDE-2)', period: '2024 - 2026', description: [
     'Built and maintain scalable backend services across Ground Transport (airport transfers, car rentals), Travel Activities (attractions, tours, experiences), and Cruise Booking domains all using Java Spring, Terraform & AWS.',
