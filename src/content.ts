@@ -16,14 +16,14 @@ export const heroContent = {
 }
 
 export const workExperience = [
-  { company: 'CekatAI', role: 'Senior Full Stack Engineer', period: '2026 - Present', description: [
+  { company: 'CekatAI', role: 'Full Stack Engineer', period: '2026 - Present', description: [
     'Own stability engineering for the main chat product, improving reliability, scalability, and extensibility across core product services.',
     'Lead infrastructure migration and enhancement initiatives to strengthen deployment workflows, operations, and long-term maintainability.',
     'Migrate the core chat service to a redesigned architecture.',
     'Carry out the database migration of the core chat service.',
     'Enhance shared services platform capabilities so product teams can build, integrate, and scale services more safely and efficiently.',
   ] },
-  { company: 'SingaPay', role: 'Senior Full Stack Engineer (SDE-3)', period: '2026 - 2026', description: [
+  { company: 'SingaPay', role: 'Full Stack Engineer', period: '2026 - 2026', description: [
     'Implemented major Virtual Account Core generation algorithm enhancement to reduce VA generation process time, latency and database load (2-3 minutes) to less than 1s generation time.',
     'Implemented pending transaction handling to reduce manual operational contact rate up to ~90%.',
     'Created end to end gift checkout web and integrate with payment link gateway.',
