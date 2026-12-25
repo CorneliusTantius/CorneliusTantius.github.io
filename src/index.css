@@ -1,58 +1,36 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap');
-
+/* The look is Seraphim's: these are the tokens of its page, and every colour and size comes from here. */
 :root {
-  font-family: 'DM Sans', 'Segoe UI', Arial, sans-serif;
-  color: #202b40;
-  background: #f4f1eb;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  font-optical-sizing: auto;
-  font-weight: 400;
-  --bg: #f4f1eb;
-  --surface: #fffefa;
-  --surface-alt: #eeebe4;
-  --ink: #202b40;
-  --muted: #566174;
-  --dim: #727b88;
-  --accent: #5269b7;
-  --accent-dark: #384d98;
-  --accent-soft: #e6e9f4;
-  --terracotta: #b76a52;
-  --line: #dfddd7;
-  --text-halo: rgba(244, 241, 235, .94);
-  --serif: 'DM Serif Display', Georgia, serif;
-  --sans: 'DM Sans', 'Segoe UI', Arial, sans-serif;
-}
-
-:root[data-theme='dark'] {
   color-scheme: dark;
-  color: #e8e7e2;
-  background: #141820;
-  --bg: #141820;
-  --surface: #1c222d;
-  --surface-alt: #252c38;
-  --ink: #e8e7e2;
-  --muted: #c0c4cc;
-  --dim: #9aa2b1;
-  --accent: #9cafea;
-  --accent-dark: #c0caf4;
-  --accent-soft: #30384f;
-  --terracotta: #e2997f;
-  --line: #353d4a;
-  --text-halo: rgba(20, 24, 32, .96);
+  --bg: #0d0d0e; --surface: #161617; --raised: #202022; --line: rgb(255 255 255 / .08);
+  --fg: #eeeeef; --dim: #9b9b9e; --accent: #cfcfd1; --on-accent: #161617;
+  --lift: white;
+  --good: #a5c4ae; --busy: #d3c394; /* for states only */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s6: 24px; --s12: 48px; --s24: 96px;
+  --small: 13px; --text: 15px; --title: 22px; --name: clamp(42px, 6.4vw, 62px);
+  --round: 10px; --rounder: 20px;
+  --control: 32px;
+  --fast: 140ms; --slow: 260ms; --ease: cubic-bezier(.2, .8, .2, 1);
 }
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f4f4f5; --surface: #fbfbfc; --raised: #e6e6e8; --line: rgb(0 0 0 / .1);
+  --fg: #161617; --dim: #5f5f63; --accent: #2c2c2f; --on-accent: #f4f4f5;
+  --lift: black;
+  --good: #6f9a7b; --busy: #b09a55;
+}
+@media (pointer: coarse) { :root { --control: 44px; --small: 14px; --text: 16px; } }
 
-* { box-sizing: border-box; }
-html { min-width: 320px; scroll-behavior: smooth; scroll-padding-top: 24px; }
-body { margin: 0; min-width: 320px; min-height: 100vh; background: var(--bg); }
-body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background-image: radial-gradient(rgba(32, 43, 64, .08) .6px, transparent .8px); background-size: 7px 7px; opacity: .2; }
-a { color: inherit; }
-button, a { -webkit-tap-highlight-color: transparent; }
-a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
-::selection { color: #fff; background: var(--accent); }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { background: var(--bg); color: var(--fg); font: var(--text)/1.6 system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+h2 { font-size: var(--title); font-weight: 600; line-height: 1.4; letter-spacing: -.01em; }
+h3, dt { font-size: var(--text); font-weight: 500; line-height: 1.4; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+::selection { background: var(--accent); color: var(--on-accent); }
+.dim, dd { color: var(--dim); font-size: var(--small); font-variant-numeric: tabular-nums; }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
