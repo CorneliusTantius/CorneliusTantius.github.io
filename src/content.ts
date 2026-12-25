@@ -1,6 +1,6 @@
 export const heroContent = {
   name: 'Tantius Cornelius',
-  title: 'Backend & Infrastructure Engineer',
+  title: 'Software Engineer',
   bio: 'Engineer at CekatAI building backend services, infrastructure, and production architecture across AI, travel, fintech, and education. I like turning messy product problems into reliable systems: clean APIs, practical automation, observable services, and the occasional tiny frontend when the UI needs a little love. Linux and open-source enthusiast.',
   skills: [
     { name: 'Programming', items: ['Python', 'TypeScript', 'JavaScript', 'Go', 'Java', 'C', 'C++', 'C#', 'PHP', 'Bash'] },
