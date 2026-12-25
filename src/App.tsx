@@ -25,7 +25,7 @@ function Points({ items }: { items: string[] }) {
 
 function ProjectCard({ project }: { project: (typeof projects)[number] }) {
   return <article className={project.picture ? 'card featured' : 'card'}>
-    <a className="top" href={project.url} target="_blank" rel="noopener noreferrer">
+    <a className="top" href={project.website ?? project.url} target="_blank" rel="noopener noreferrer">
       <div className="what"><h3>{project.name}</h3><span className="dim">{project.kind}</span></div>
       <Icon name="out" />
     </a>
@@ -34,6 +34,10 @@ function ProjectCard({ project }: { project: (typeof projects)[number] }) {
       <p>{project.summary}</p>
       <Points items={project.highlights} />
       <p className="dim">{project.tags.join(' · ')}</p>
+      {project.website && <div className="picks">
+        <a className="button primary" href={project.website} target="_blank" rel="noopener noreferrer">Website</a>
+        <a className="button" href={project.url} target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>}
     </div>
   </article>
 }

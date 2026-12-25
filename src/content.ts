@@ -50,7 +50,7 @@ export const workExperience = [
 ]
 
 export const projects = [
-  { name: 'Seraphim', kind: 'Personal AI agent', picture: '/seraphim.svg', url: 'https://github.com/CorneliusTantius/seraphim', summary: 'An AI agent on your own computer. You chat with one agent, it hands the work to others, and after every task it remembers, scores itself and improves.', highlights: [
+  { name: 'Seraphim', kind: 'Personal AI agent', picture: '/seraphim.svg', website: 'https://corneliustantius.github.io/seraphim/', url: 'https://github.com/CorneliusTantius/seraphim', summary: 'An AI agent on your own computer. You chat with one agent, it hands the work to others, and after every task it remembers, scores itself and improves.', highlights: [
     'Runs several tasks side by side, each by an agent in a session of its own.',
     'Judges every finished task, then corrects its memory, skills and agents from the result.',
     'Works with Claude plans, API keys and other providers through the Claude Agent SDK and pi.',
