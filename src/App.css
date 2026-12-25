@@ -40,21 +40,21 @@ section { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s2); 
 h2 { margin-bottom: var(--s2); }
 
 .card, .rows { border: 1px solid var(--line); border-radius: var(--rounder); background: var(--surface); overflow: hidden; }
-.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); }
-summary, .top, .line { display: flex; align-items: center; gap: var(--s3); min-height: 48px; padding: var(--s3) var(--s4); line-height: 1.4; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: var(--s2); }
+summary, .line { display: flex; align-items: center; gap: var(--s3); min-height: 48px; padding: var(--s3) var(--s4); line-height: 1.4; }
 summary { list-style: none; cursor: pointer; }
 summary::-webkit-details-marker { display: none; }
-summary, .top { transition: background var(--fast); }
-:is(summary, .top):hover { background: var(--raised); }
-:is(summary, .top):focus-visible { outline-offset: -4px; border-radius: var(--rounder); }
-:is(summary, .top) .icon { color: var(--dim); transition: rotate var(--fast) var(--ease); }
+summary { transition: background var(--fast); }
+summary:hover { background: var(--raised); }
+summary:focus-visible { outline-offset: -4px; border-radius: var(--rounder); }
+summary .icon { color: var(--dim); transition: rotate var(--fast) var(--ease); }
 [open] > summary .icon { rotate: 90deg; }
 .what, .line dt { flex: 1; min-width: 0; }
 .what { display: grid; }
 .line > .dim, summary > .dim { flex: none; }
 
 .more { display: grid; justify-items: start; gap: var(--s3); padding: var(--s1) var(--s4) var(--s4); font-size: var(--small); }
-.card summary + .more { padding-left: 36px; }
+.card:has(.light) .more { padding-left: 36px; }
 .points { display: grid; gap: var(--s1); padding-left: var(--s4); }
 .points ::marker { color: var(--dim); }
 

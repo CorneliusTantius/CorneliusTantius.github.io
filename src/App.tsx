@@ -6,7 +6,6 @@ import { Mark } from './Mark'
 
 const shapes = {
   open: 'm9 6 6 6-6 6',
-  out: 'M7 17 17 7M8 7h9v9',
   sun: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM12 2.5v2m0 15v2m9.5-9.5h-2m-15 0h-2m16.2-6.7-1.4 1.4M6.7 17.3l-1.4 1.4m13.4 0-1.4-1.4M6.7 6.7 5.3 5.3',
   moon: 'M20.2 15.2A8.3 8.3 0 0 1 8.8 3.8 8.4 8.4 0 1 0 20.2 15.2Z',
 }
@@ -24,22 +23,22 @@ function Points({ items }: { items: string[] }) {
 }
 
 function ProjectCard({ project }: { project: (typeof projects)[number] }) {
-  return <article className={project.picture ? 'card featured' : 'card'}>
-    <a className="top" href={project.website ?? project.url} target="_blank" rel="noopener noreferrer">
+  return <details className={project.picture ? 'card featured' : 'card'}>
+    <summary>
       <div className="what"><h3>{project.name}</h3><span className="dim">{project.kind}</span></div>
-      <Icon name="out" />
-    </a>
+      <Icon name="open" />
+    </summary>
     <div className="more">
       {project.picture && <img src={project.picture} width="1280" height="640" alt="" />}
       <p>{project.summary}</p>
       <Points items={project.highlights} />
       <p className="dim">{project.tags.join(' · ')}</p>
-      {project.website && <div className="picks">
-        <a className="button primary" href={project.website} target="_blank" rel="noopener noreferrer">Website</a>
+      <div className="picks">
+        {project.website && <a className="button primary" href={project.website} target="_blank" rel="noopener noreferrer">Website</a>}
         <a className="button" href={project.url} target="_blank" rel="noopener noreferrer">GitHub</a>
-      </div>}
+      </div>
     </div>
-  </article>
+  </details>
 }
 
 function ThemeButton() {
@@ -98,8 +97,8 @@ function App() {
         <div className="pair">{projects.map((project) => <ProjectCard key={project.name} project={project} />)}</div>
       </Section>
 
-      <Section id="work" title="Work experience">
-        {workExperience.map((job, index) => <details key={job.company} className="card" open={index < 3}>
+      <Section id="work" title="Work">
+        {workExperience.map((job, index) => <details key={job.company} className="card">
           <summary>
             <i className={index === 0 ? 'light now' : 'light'} aria-hidden="true" />
             <div className="what"><h3>{job.company}</h3><span className="dim">{job.role}</span></div>
